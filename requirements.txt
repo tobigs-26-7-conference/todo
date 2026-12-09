@@ -1,0 +1,25 @@
+# 데이터 처리
+pandas
+numpy
+pyarrow
+
+# 수집
+requests
+tqdm
+python-dotenv
+pyyaml
+
+# 분석
+scikit-learn
+networkx
+matplotlib
+
+# LLM (안 쓰는 것은 지워도 됩니다)
+openai
+anthropic
+
+# 노트북
+jupyter
+ipykernel
+
+# 버전이 안정되면 `pip freeze > requirements.txt` 로 고정하세요.

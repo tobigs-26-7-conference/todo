@@ -1,0 +1,70 @@
+# ── 비밀 키 (절대 커밋 금지) ─────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+credentials*.json
+*service_account*.json
+
+# ── 데이터 (공유 드라이브로 공유) ─────────────────────
+# 폴더 구조와 README만 남기고 내용물은 모두 제외
+data/**
+!data/**/
+!data/**/.gitkeep
+!data/README.md
+
+# ── 실행 결과물 ─────────────────────────────────────
+outputs/**
+!outputs/**/
+!outputs/**/.gitkeep
+
+# ── 모델 가중치·대용량 파일 ───────────────────────────
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+*.pkl
+*.joblib
+*.h5
+*.hdf5
+models/
+checkpoints/
+
+# ── 실험 기록 도구 ──────────────────────────────────
+wandb/
+mlruns/
+lightning_logs/
+
+# ── Python ────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ── Jupyter ───────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── 캐시·로그 (LLM 응답 캐시 포함) ─────────────────────
+.cache/
+cache/
+*.log
+logs/
+
+# ── 에디터·OS ─────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

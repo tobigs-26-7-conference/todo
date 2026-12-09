@@ -1,0 +1,10 @@
+# Windows·Mac 팀원이 섞여 있어도 줄바꿈 충돌이 나지 않도록 통일
+* text=auto eol=lf
+*.bat text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.pptx binary
+*.xlsx binary
