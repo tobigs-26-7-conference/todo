@@ -2,6 +2,8 @@
 
 Git이 처음이라면 [`docs/GIT_GUIDE.md`](docs/GIT_GUIDE.md)부터 보세요.
 
+> ⚠️ **이 저장소는 공개(Public)입니다.** 누구나 코드와 커밋 기록을 볼 수 있습니다. API 키와 리뷰 원문은 절대 올리지 마세요.
+
 ## 한눈에 보기
 
 ```
@@ -11,11 +13,9 @@ Git이 처음이라면 [`docs/GIT_GUIDE.md`](docs/GIT_GUIDE.md)부터 보세요.
 - `main`에 직접 push 하지 않습니다. 모든 변경은 PR로 들어갑니다.
 - 모든 작업은 이슈에서 시작합니다. 이슈 번호가 브랜치·커밋·PR을 하나로 묶어 줍니다.
 
-> 무료 플랜의 private 저장소에서는 GitHub가 브랜치 보호(직접 push 차단, 리뷰 필수)를 강제하지 못합니다. 기술적으로는 `main`에 push가 **되기 때문에**, 이 규칙은 팀 약속으로 지킵니다.
-
 ## 1. 이슈
 
-- 템플릿 세 가지 중 골라 씁니다: **작업**(구현·분석·문서), **실험**, **버그**
+- 템플릿 세 가지 중 골라 씁니다: **작업**(분석·수집·문서), **실험**(프롬프트·방법 비교), **버그**
 - 담당자(Assignees)를 꼭 지정합니다.
 - 실험 이슈는 끝나면 결과 표와 결론을 채운 뒤 닫습니다. 나중에 발표 자료의 근거가 됩니다.
 
@@ -27,12 +27,12 @@ Git이 처음이라면 [`docs/GIT_GUIDE.md`](docs/GIT_GUIDE.md)부터 보세요.
 
 | 타입 | 언제 | 예시 |
 |---|---|---|
-| `feat` | 새 기능·코드 | `feat/12-kipris-collector` |
-| `fix` | 버그 수정 | `fix/18-date-parsing` |
-| `exp` | 실험 | `exp/15-link-prediction-baseline` |
-| `data` | 데이터 수집·전처리 | `data/9-uspto-2015-2024` |
-| `docs` | 문서 | `docs/3-readme-schedule` |
-| `refactor` | 동작은 같고 구조만 정리 | `refactor/21-split-extract` |
+| `feat` | 새 기능·코드 | `feat/12-review-category` |
+| `fix` | 버그 수정 | `fix/18-cpc-year-count` |
+| `exp` | 실험 | `exp/15-matching-embedding` |
+| `data` | 데이터 수집·전처리 | `data/9-recent-reviews` |
+| `docs` | 문서 | `docs/3-readme-roles` |
+| `refactor` | 동작은 같고 구조만 정리 | `refactor/21-llm-common` |
 | `chore` | 설정·환경 | `chore/2-requirements` |
 
 ## 3. 커밋 메시지
@@ -40,10 +40,10 @@ Git이 처음이라면 [`docs/GIT_GUIDE.md`](docs/GIT_GUIDE.md)부터 보세요.
 **형식:** `타입: 무엇을 했는지 (#이슈번호)`
 
 ```
-feat: KIPRIS 검색 API 수집기 추가 (#12)
-fix: 출원일 파싱 오류 수정 (#18)
-exp: 링크 예측 베이스라인 결과 기록 (#15)
-docs: README 일정 표 추가 (#3)
+feat: 리뷰 기능 범주 추출 프롬프트 추가 (#12)
+fix: CPC 연도별 비율 계산 오류 수정 (#18)
+exp: 임베딩 매칭 후보 개수 비교 결과 기록 (#15)
+docs: README 역할 표 갱신 (#3)
 ```
 
 - 타입은 브랜치와 같은 목록을 씁니다.
@@ -63,19 +63,21 @@ docs: README 일정 표 추가 (#3)
 
 ## 5. 노트북
 
-- 이름: `번호_이니셜_내용.ipynb` → `01_kmj_patent_eda.ipynb`
+- 리뷰 트랙은 `review/`, 특허 트랙은 `patent/`에 둡니다.
+- 이름: `이니셜_내용.ipynb` → `hgd_review_category.ipynb`
 - **다른 사람의 노트북은 직접 고치지 않습니다.** 복사해서 자기 이니셜로 만듭니다. 노트북 충돌은 해결하기가 매우 어렵습니다.
-- 커밋 전에 출력을 지웁니다. (Jupyter: Kernel → Restart & Clear Output)
-- 두 번 이상 쓰는 코드는 `src/todo/`로 옮기고 노트북에서는 import 해서 씁니다.
+- 커밋 전에 출력을 지웁니다. (Jupyter: Kernel → Restart & Clear Output) 리뷰 원문이 출력에 남아 공개될 수 있습니다.
+- 여러 사람이 쓰는 코드는 `common/`으로 옮기고 import 해서 씁니다.
 
 ```python
-import sys; sys.path.append("..")
-from src.todo.collect import ...
+import sys; sys.path.append("..")   # 저장소 루트를 경로에 추가
+from common.llm import ...
 ```
 
-## 6. 데이터와 비밀 키
+## 6. 데이터·결과물·비밀 키
 
-- `data/`, `outputs/`, 모델 가중치는 커밋하지 않습니다. (`.gitignore`에 등록되어 있음)
-- 데이터는 공유 드라이브로 주고받고, 새 데이터는 [`data/README.md`](data/README.md) 표에 출처와 수집일을 적습니다.
-- API 키는 `.env`에만 넣습니다. 코드·노트북·이슈·PR에 키를 붙여 넣지 않습니다.
-- **키를 실수로 push 했다면** 커밋을 지우는 것만으로는 부족합니다. 바로 해당 서비스에서 키를 폐기·재발급하고 팀장에게 알려 주세요.
+- `data/`, `share/`, 리뷰 원문은 커밋하지 않습니다. 데이터는 드라이브로 주고받습니다.
+- `outputs/`에는 작은 CSV·그림만 올리고, 이름은 결과물 번호로 시작합니다. (`1_categories.json`)
+- LLM 결과에는 근거 ID(`review_id`, `patent_id`)와 모델·프롬프트 버전을 남깁니다. (자세한 기준은 README의 작업 규칙)
+- API 키는 `.env`에만 넣습니다. 코드·노트북·이슈·PR·단톡에 붙여 넣지 않습니다.
+- **키를 실수로 push 했다면** 커밋을 지우는 것만으로는 부족합니다. 공개 저장소라 바로 노출됩니다. 즉시 PM에게 알리고 키를 폐기·재발급하세요.
