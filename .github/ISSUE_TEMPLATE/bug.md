@@ -1,5 +1,5 @@
 ---
-name: 버그
+name: 버그 (Bug)
 about: 코드가 의도대로 동작하지 않을 때
 title: "[Bug] "
 labels: bug

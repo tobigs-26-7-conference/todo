@@ -1,5 +1,5 @@
 ---
-name: 작업
+name: 작업 (Task)
 about: 구현·분석·문서 등 할 일
 title: "[Task] "
 labels: task

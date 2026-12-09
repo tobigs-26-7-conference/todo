@@ -1,5 +1,5 @@
 ---
-name: 실험
+name: 실험 (Experiment)
 about: 모델·분석 방법 실험 기록
 title: "[Exp] "
 labels: experiment
