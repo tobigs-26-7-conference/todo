@@ -27,7 +27,7 @@ git config --global init.defaultBranch main
 ```
 
 **④ GitHub 로그인 연결**
-private 저장소라 clone할 때 인증이 필요합니다. GitHub 비밀번호로는 안 됩니다. 가장 쉬운 방법은 [GitHub CLI](https://cli.github.com)를 설치하고 아래 명령을 실행하는 것입니다.
+공개 저장소라 clone은 로그인 없이 되지만, **push 하려면 인증이 필요합니다.** GitHub 비밀번호로는 안 됩니다. 가장 쉬운 방법은 [GitHub CLI](https://cli.github.com)를 설치하고 아래 명령을 실행하는 것입니다.
 
 ```bash
 gh auth login
@@ -48,23 +48,23 @@ GitHub → **Issues** → **New issue** → 템플릿(작업·실험·버그) �
 ```bash
 git switch main
 git pull
-git switch -c feat/12-kipris-collector
+git switch -c feat/12-review-category
 ```
 
 ### Step 3. 작업하고 커밋하기 (작게, 자주)
 
 ```bash
 git status                                   # 무엇이 바뀌었는지 확인
-git add src/todo/collect.py                  # 올릴 파일 선택
-git commit -m "feat: KIPRIS 검색 API 수집기 추가 (#12)"
+git add review/category.py                   # 올릴 파일 선택
+git commit -m "feat: 리뷰 기능 범주 추출 프롬프트 추가 (#12)"
 ```
 
-> `git add .`을 쓸 때는 **반드시 `git status`로** `data/`나 `.env`가 들어가지 않았는지 확인하세요.
+> `git add .`을 쓸 때는 **반드시 `git status`로** `data/`, `share/`, `.env`가 들어가지 않았는지 확인하세요.
 
 ### Step 4. push
 
 ```bash
-git push -u origin feat/12-kipris-collector   # 처음 한 번
+git push -u origin feat/12-review-category   # 처음 한 번
 git push                                      # 그 다음부터
 ```
 
@@ -80,7 +80,7 @@ GitHub 저장소에 뜨는 **Compare & pull request** 버튼 → 템플릿 채�
 ```bash
 git switch main
 git pull
-git branch -D feat/12-kipris-collector
+git branch -D feat/12-review-category
 ```
 
 > Squash merge 후에는 `-d`가 거부될 수 있어서 `-D`를 씁니다.
@@ -92,7 +92,7 @@ git branch -D feat/12-kipris-collector
 다른 팀원의 PR이 먼저 merge되면, 내 브랜치에 최신 main을 받아옵니다.
 
 ```bash
-git switch feat/12-kipris-collector
+git switch feat/12-review-category
 git pull origin main
 ```
 
@@ -125,13 +125,13 @@ git push
 **노트북(.ipynb) 충돌**은 손으로 풀기 어렵습니다. 한쪽 버전을 통째로 고릅니다.
 
 ```bash
-git checkout --ours   notebooks/파일.ipynb   # 내 버전으로
-git checkout --theirs notebooks/파일.ipynb   # main 버전으로
-git add notebooks/파일.ipynb
+git checkout --ours   review/파일.ipynb   # 내 버전으로
+git checkout --theirs review/파일.ipynb   # main 버전으로
+git add review/파일.ipynb
 git commit
 ```
 
-모르겠으면 혼자 해결하지 말고 팀장에게 물어보세요.
+모르겠으면 혼자 해결하지 말고 PM에게 물어보세요.
 
 ---
 
@@ -147,7 +147,7 @@ git commit
 | `git add` 취소 | `git restore --staged 파일` |
 | 작업 중 잠깐 다른 브랜치로 가야 함 | `git stash` → 이동 → 돌아와서 `git stash pop` |
 | `.env`·데이터를 커밋함 (push 전) | `git rm --cached 파일` → `git commit --amend --no-edit` |
-| `.env`를 push 해 버림 | **즉시 해당 서비스에서 키 폐기·재발급** → 팀장에게 알림 |
+| `.env`를 push 해 버림 | 공개 저장소라 바로 노출됩니다. **즉시 PM에게 알리고 키 폐기·재발급** |
 | push가 `rejected`로 거부됨 | 원격에 새 커밋이 있다는 뜻 → `git pull` 후 다시 `git push` |
 
 > 이미 push한 커밋에는 `--amend`, `reset`을 쓰지 마세요. 다른 팀원의 기록과 어긋납니다.

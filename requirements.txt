@@ -11,12 +11,10 @@ pyyaml
 
 # 분석
 scikit-learn
-networkx
 matplotlib
 
-# LLM (안 쓰는 것은 지워도 됩니다)
+# LLM (업스테이지 API는 OpenAI 호환이라 openai 패키지로 호출)
 openai
-anthropic
 
 # 노트북
 jupyter
