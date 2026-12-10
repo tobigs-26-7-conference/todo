@@ -121,8 +121,8 @@ cp .env.example .env       # .env 열어서 API 키 채우기
 - **결과물:** `outputs/`에 결과물 번호로 시작하는 이름 (`1_categories.json`, `1_external_fields.csv` …)
 - **재현성:** 다시 돌리면 같은 결과가 나오게 (`random_state` 고정, LLM은 temperature 0)
 - **LLM 결과:** 근거 ID(review_id, patent_id)를 붙이고, 모델·프롬프트 버전 기록
-- **브랜치:** 각자 브랜치에서 작업 → PR로 main에 합치기
-- 브랜치 이름·커밋 메시지·PR 규칙 → [`CONTRIBUTING.md`](CONTRIBUTING.md) / Git이 처음이면 → [`docs/GIT_GUIDE.md`](docs/GIT_GUIDE.md)
+- **브랜치:** 각자 브랜치에서 작업 → 끝나면 각자 main에 합쳐서 push (리뷰가 필요하면 PR)
+- 브랜치 이름·커밋 메시지·합치는 방법 → [`CONTRIBUTING.md`](CONTRIBUTING.md) / Git이 처음이면 → [`docs/GIT_GUIDE.md`](docs/GIT_GUIDE.md)
 
 ---
 

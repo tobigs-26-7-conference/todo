@@ -61,42 +61,54 @@ git commit -m "feat: 리뷰 기능 범주 추출 프롬프트 추가 (#12)"
 
 > `git add .`을 쓸 때는 **반드시 `git status`로** `data/`, `share/`, `.env`가 들어가지 않았는지 확인하세요.
 
-### Step 4. push
+### Step 4. 브랜치 push (중간 저장·공유)
 
 ```bash
 git push -u origin feat/12-review-category   # 처음 한 번
-git push                                      # 그 다음부터
+git push                                     # 그 다음부터
 ```
 
-### Step 5. Pull Request 만들기
-GitHub 저장소에 뜨는 **Compare & pull request** 버튼 → 템플릿 채우기 → 오른쪽 **Reviewers**에 1명 이상 지정 → **Create pull request**
+> 작업 중에도 자주 push 해 두면 내 컴퓨터에 문제가 생겨도 안전하고, 팀원이 진행 상황을 볼 수 있습니다.
 
-### Step 6. 리뷰 반영
-같은 브랜치에서 고치고 커밋·push 하면 PR에 자동으로 반영됩니다. 새 PR을 만들 필요가 없습니다.
+### Step 5. 최신 main을 내 브랜치에 먼저 합치기
 
-### Step 7. merge하고 정리하기
-승인을 받으면 **Squash and merge** → **Delete branch**. 그다음 내 컴퓨터도 정리합니다.
-
-```bash
-git switch main
-git pull
-git branch -D feat/12-review-category
-```
-
-> Squash merge 후에는 `-d`가 거부될 수 있어서 `-D`를 씁니다.
-
----
-
-## 2. 작업하는 사이 main이 바뀌었을 때
-
-다른 팀원의 PR이 먼저 merge되면, 내 브랜치에 최신 main을 받아옵니다.
+작업이 끝났으면, 그사이 다른 팀원이 main에 올린 내용을 먼저 받아옵니다. **충돌은 여기서 해결합니다.**
 
 ```bash
 git switch feat/12-review-category
 git pull origin main
 ```
 
-충돌이 없으면 끝입니다. 충돌이 나면 3번을 보세요.
+충돌이 없으면 다음 단계로 넘어갑니다. 충돌이 나면 [3. 충돌 해결](#3-충돌-해결)을 보고 해결한 뒤 넘어갑니다.
+
+### Step 6. main에 합치고 push
+
+```bash
+git switch main
+git pull
+git merge feat/12-review-category
+git push
+```
+
+> push가 `rejected`로 거부되면 그사이 누가 먼저 올린 것입니다. `git pull` 후 다시 `git push` 하세요.
+
+### Step 7. 다 쓴 브랜치 정리
+
+```bash
+git branch -d feat/12-review-category              # 내 컴퓨터에서 삭제
+git push origin --delete feat/12-review-category   # GitHub에서 삭제
+```
+
+---
+
+## 2. 리뷰를 받고 싶을 때 (선택)
+
+Step 6 대신 PR을 엽니다.
+
+1. Step 4까지 한 뒤 GitHub 저장소에 뜨는 **Compare & pull request** 버튼을 누릅니다.
+2. 템플릿을 채우고 오른쪽 **Reviewers**에 봐 줄 사람을 지정한 뒤 **Create pull request**를 누릅니다.
+3. 코멘트를 반영할 때는 같은 브랜치에서 커밋·push 하면 PR에 자동으로 반영됩니다.
+4. 끝나면 본인이 **Merge pull request** → **Delete branch**를 누릅니다.
 
 ---
 
